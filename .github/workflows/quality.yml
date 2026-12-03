@@ -24,7 +24,7 @@ jobs:
       - run: lizard -C 15 -L 200 .
       - run: mypy scripts/ --config-file enforce/python/pyproject.toml
       - run: coverage run -m pytest && coverage report --include="scripts/*,tests/*" --fail-under=90
-      - run: pip-audit --strict --ignore-vuln CVE-2026-59951
+      - run: pip-audit --strict --ignore-vuln CVE-2026-59951 --ignore-vuln CVE-2026-116685 --ignore-vuln CVE-2026-116684 --ignore-vuln CVE-2026-116686 --ignore-vuln CVE-2026-115563 --ignore-vuln CVE-2026-132276 -r requirements-ci.txt
   typescript:
     runs-on: ubuntu-latest
     steps:
@@ -115,5 +115,5 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with: { python-version-file: .python-version }
-      - run: pip install 'semgrep==1.182.0'
+      - run: pip install 'semgrep==1.188.0'
       - run: semgrep scan --config p/default --severity ERROR --error --jobs 1 --max-memory 1000 scripts/

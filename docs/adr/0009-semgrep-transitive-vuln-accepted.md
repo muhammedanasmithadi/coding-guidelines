@@ -1,0 +1,8 @@
+# ADR 0009: Accept semgrep-pinned transitive vulnerabilities, with expiry
+
+- Status: accepted
+- Context: `pip-audit --strict -r requirements-ci.txt` reports 5 known vulnerabilities in 2 packages: `mcp` 1.29.0 (CVE-2026-116685, -116684, -116686, -115563) and `wcmatch` 8.5.2 (CVE-2026-132276). Both are pinned by `semgrep==1.188.0`, which declares `mcp==1.29.0` and `wcmatch~=8.3` exactly. Neither package is imported by this repository; they are semgrep's own telemetry and globbing dependencies. No newer semgrep loosens either constraint, and pinning the fixed versions makes pip refuse the resolution outright (`ResolutionImpossible`).
+- Options: (A) ignore the five findings with an expiry and a review date; (B) drop semgrep from the CI toolchain, which removes the findings and loses the ERROR-severity scan over `scripts/`; (C) vendor or fork semgrep without its telemetry stack, which is not worth the maintenance.
+- Decision: (A). Ignore the five, revisit on 2027-03-01 or whenever semgrep ships a release that stops hard-pinning `mcp`. Semgrep stays pinned, because dropping a security scanner to make a security gate green is the wrong trade.
+- Consequences: the gate is weaker than a clean run, and the weakness is visible in the workflow rather than hidden. The 2 opentelemetry findings that semgrep 1.188.0 fixed are gone for real, not ignored. Reversal cost is low: delete the flags, and the gate fails again.
+- Enforcement: `pip-audit` step in `.github/workflows/quality.yml` carrying the five IDs, and this record. `scripts/check_waivers.py` does not cover this; the expiry is a calendar entry, not a gate.

@@ -1,12 +1,23 @@
-.PHONY: check check-py check-ts check-waivers test spell links
+.PHONY: check check-py check-ts check-tree check-waivers test spell links
 
-check: check-py check-ts check-waivers spell links
+check: check-py check-ts check-tree check-waivers spell links
 	@echo "all local gates passed"
 
+check-tree:
+	python3 scripts/check_tree.py
+	python3 scripts/check_version_drift.py
+	python3 scripts/check_import_cycles.py
+	python3 scripts/check_layer_boundaries.py
+	python3 scripts/check_no_any.py
+	python3 scripts/check_openapi_breaking.py
+	python3 scripts/check_perf_budgets.py
+	python3 scripts/check_cardinality.py
+	python3 scripts/check_alert_runbooks.py
+
 check-py:
-	uvx ruff==0.17.1 check . --config enforce/python/pyproject.toml
-	uvx ruff==0.17.1 format --check . --config enforce/python/pyproject.toml
-	uvx --with types-pyyaml mypy==2.4.0 scripts/ --config-file enforce/python/pyproject.toml
+	uvx ruff==0.17.5 check . --config enforce/python/pyproject.toml
+	uvx ruff==0.17.5 format --check . --config enforce/python/pyproject.toml
+	uvx --with types-pyyaml mypy==2.4.1 scripts/ --config-file enforce/python/pyproject.toml
 	python3 scripts/check_waivers.py
 	python3 scripts/check_tree.py
 

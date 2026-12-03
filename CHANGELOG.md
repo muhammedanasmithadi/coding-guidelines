@@ -2,6 +2,18 @@
 
 Format follows https://keepachangelog.com/en/1.0.0/. Version follows https://semver.org/.
 
+## [Unreleased]
+
+### Fixed
+
+- `make check` now runs the nine tree gates that CI's `tree` job runs, so a green local check means the same thing as a green `tree` job. Before this, CI ran five scripts the local path did not, while the README claimed the two were the same commands.
+- `pip-audit` audits `requirements-ci.txt` instead of the ambient environment. It was reporting 122 findings, nearly all from packages the repository does not declare; it now reports the project's own.
+- semgrep 1.182.0 to 1.188.0, which clears the opentelemetry-api findings.
+
+### Changed
+
+- ADR 0009 records the five semgrep-pinned transitive vulnerabilities as accepted until 2027-03-01, with the IDs listed in the workflow. See `docs/04-security.md`.
+
 ## [0.19.0] - 2026-10-21
 
 ### Added
