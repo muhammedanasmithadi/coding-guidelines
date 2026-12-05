@@ -7,7 +7,7 @@
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
-    "@commitlint/config-conventional": "21.2.4",
+    "@commitlint/config-conventional": "21.3.0",
     "@eslint/js": "10.0.1",
     "cspell": "10.7.0",
     "oxfmt": "0.80.0",
