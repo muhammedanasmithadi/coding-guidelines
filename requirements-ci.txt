@@ -8,4 +8,4 @@ types-pyyaml==6.0.12.20261216
 pyyaml==6.0.5
 pytest==9.2.0
 hypothesis==6.177.0
-semgrep==1.188.0
+semgrep==1.189.0
