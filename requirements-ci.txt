@@ -7,5 +7,5 @@ mypy==2.4.1
 types-pyyaml==6.0.12.20261216
 pyyaml==6.0.5
 pytest==9.2.0
-hypothesis==6.170.35
+hypothesis==6.177.0
 semgrep==1.188.0
